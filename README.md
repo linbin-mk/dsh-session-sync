@@ -157,10 +157,16 @@ logs/            周期日志
 ## 环境要求
 
 - Node.js `^22.19 || >=24`
-- DeepSeek Harness `0.2.1-rc.2`（所有 `@deepseek-ai/*` 依赖均使用 npm 发布版本，不含本机 harness 链接）
+- DeepSeek Harness `0.2.1-rc.3`（所有 `@deepseek-ai/*` 依赖均使用 npm 发布版本，不含本机 harness 链接）
 - 包声明的 peer 线：`@deepseek-ai/cordis ^4.0.5`、`@deepseek-ai/schemastery ^3.18.5`、`cordis-plugin-loader ^1.0.6`、`cordis-plugin-include ^1.0.10`
 - PATH 中有 `git`，且同步远端需要 SSH key（host key 策略：`StrictHostKeyChecking=accept-new`）
 - 只有从源码构建时才需要 pnpm
+
+### 0.10.0 破坏性变更：跟随 harness `0.2.1-rc.3`
+
+- **依赖线与 `engines.dsh` 下限一起抬到 `^0.2.1-rc.3`。** 26 个 `@deepseek-ai/dsh-*` peer / dev 依赖、`pnpm-workspace.yaml` 的 release-age 豁免表、以及包声明的 harness 下限全部从 rc.2 线换到 rc.3 线；`cordis ^4.0.5`、`schemastery ^3.18.5`、`cordis-plugin-loader ^1.0.6`、`cordis-plugin-include ^1.0.10` 在 rc.3 没有变化，保持不变。仍停在 `0.2.1-rc.2` 及更早的 profile 会在安装时被拒，或在组合期被一行 `disabling profile plugin` 禁用。
+- **rc.3 没有需要插件改代码的破坏性变更，所以本版本没有功能改动。** 插件用到的 `ui-settings`、`ui-slots`、`app-boot`、`dsh-session`、`dsh-settings`、`dsh-workspace` 在 rc.2→rc.3 之间只改版本号或内部实现；变化都落在插件不消费或只做新增的面上：`ui-sidebar` 新增 `sidebar.panellist.actions` 槽与面板 More 菜单，`ui-primitives` 的 `Menu` 新增 `current` / `minWidthFromAnchor` 属性，`llm-deepseek` 的模型列表逻辑重写（插件只用 `dsh-llm` 的 `createUserMessage` / `ContextFormed`，与它无关）。本插件注册的 `settings.section` / `sidebar.footer.action` / `sidebar.workspaces.session.menu.item` / `shell.overlay` 四个槽与全部 host 服务接口契约不变，`pnpm typecheck` 与 359 项测试在 rc.3 上原样通过。
+- **声明的下限同时接受 rc.4 与 `0.2.1` 正式版。** 按 node-semver 的预发布规则，`engines.dsh: ^0.2.1-rc.3` 与全部 `^0.2.1-rc.3` peer 对 `0.2.1-rc.4`、`0.2.1` 都成立（同一 patch 的预发布递增在 caret 内，上限是 `0.3.0`），rc.4 发布后无需再发一版。
 
 ### 0.9.0 破坏性变更：跟随 harness `0.2.1-rc.2`
 

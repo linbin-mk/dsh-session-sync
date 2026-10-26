@@ -15,7 +15,7 @@ DeepSeek Harness 的第三方会话同步插件：通过一个 git 仓库，在�
 
 *设置 → 会话同步：总开关、SSH 仓库与同步集合都在这页。选中会话的入口在侧栏会话行的 `...` 菜单里。*
 
-安装（需要 DeepSeek Harness `0.2.1-rc.2`）：
+安装（需要 DeepSeek Harness `0.2.1-rc.3`）：
 
 ```sh
 dsh --profile web-sync --from-default-profile web --dump-config
@@ -43,7 +43,7 @@ dsh --profile web-sync
     startupSyncDelayMs: 3000
 ```
 
-`config` 里的 `startupSyncDelayMs` 是部署项；`enabled`、`remote`、`branch`、`intervalMinutes`、`cleanup` 是设置页可写的活字段，写入由 harness 的 settings 服务落到 profile patch 文档。要求 DeepSeek Harness `0.2.1-rc.2`（peer：`@deepseek-ai/cordis ^4.0.5`、`@deepseek-ai/schemastery ^3.18.5`、`cordis-plugin-loader ^1.0.6`、`cordis-plugin-include ^1.0.10`）。要求 `settings` 与 `sessionPersistence` 服务；`workspaceRegistry` 是落位能力（按名匹配、按 cwd 反查、归档标记应用都要它，缺少时导出与导入都会被跳过并报告）；`sessionProjectionCache` 可选（导入后预热；设置页也用它零 I/O 读标题）。`webServer` 同样可选——没有它时插件以 headless 运行，只是不提供 Web 路由。切换提醒监听 harness 的 `agent/pre-step` 事件（`dsh-agent`/`dsh-llm` 依赖）：没有 agent 服务的部署只是永远不会触发注入。
+`config` 里的 `startupSyncDelayMs` 是部署项；`enabled`、`remote`、`branch`、`intervalMinutes`、`cleanup` 是设置页可写的活字段，写入由 harness 的 settings 服务落到 profile patch 文档。要求 DeepSeek Harness `0.2.1-rc.3`（peer：`@deepseek-ai/cordis ^4.0.5`、`@deepseek-ai/schemastery ^3.18.5`、`cordis-plugin-loader ^1.0.6`、`cordis-plugin-include ^1.0.10`）。要求 `settings` 与 `sessionPersistence` 服务；`workspaceRegistry` 是落位能力（按名匹配、按 cwd 反查、归档标记应用都要它，缺少时导出与导入都会被跳过并报告）；`sessionProjectionCache` 可选（导入后预热；设置页也用它零 I/O 读标题）。`webServer` 同样可选——没有它时插件以 headless 运行，只是不提供 Web 路由。切换提醒监听 harness 的 `agent/pre-step` 事件（`dsh-agent`/`dsh-llm` 依赖）：没有 agent 服务的部署只是永远不会触发注入。
 
 ## 仓库格式 v2
 

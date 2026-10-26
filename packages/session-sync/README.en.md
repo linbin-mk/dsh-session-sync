@@ -15,7 +15,7 @@ A third-party session-sync plugin for DeepSeek Harness: it syncs **the sessions 
 
 *Settings → Session Sync: the master switch, the SSH remote, and the synced set all live here. Pick sessions from the sidebar session row's `...` menu.*
 
-Install (requires DeepSeek Harness `0.2.1-rc.2`):
+Install (requires DeepSeek Harness `0.2.1-rc.3`):
 
 ```sh
 dsh --profile web-sync --from-default-profile web --dump-config
@@ -43,7 +43,7 @@ The browser half lives **in this same package**: `exports["./client"]` is the bu
     startupSyncDelayMs: 3000
 ```
 
-`startupSyncDelayMs` in `config` is a deployment choice; `enabled`, `remote`, `branch`, `intervalMinutes`, and `cleanup` are the live fields the settings page writes, persisted by the harness settings service into the profile patch document. Requires DeepSeek Harness `0.2.1-rc.2` (peers: `@deepseek-ai/cordis ^4.0.5`, `@deepseek-ai/schemastery ^3.18.5`, `cordis-plugin-loader ^1.0.6`, `cordis-plugin-include ^1.0.10`). Requires the `settings` and `sessionPersistence` services; `workspaceRegistry` is the placement capability (matching by name, resolving a workspace from a cwd, and applying archive marks all need it, and without it both export and import are skipped and reported); `sessionProjectionCache` is optional (pre-warmed after an import, and the settings page also uses it to read titles with zero I/O). A `webServer` is optional too — without one the plugin runs headless and simply serves no web routes. The switch notice listens on the harness `agent/pre-step` event (`dsh-agent`/`dsh-llm` peers): a deployment without agent services simply never fires an injection.
+`startupSyncDelayMs` in `config` is a deployment choice; `enabled`, `remote`, `branch`, `intervalMinutes`, and `cleanup` are the live fields the settings page writes, persisted by the harness settings service into the profile patch document. Requires DeepSeek Harness `0.2.1-rc.3` (peers: `@deepseek-ai/cordis ^4.0.5`, `@deepseek-ai/schemastery ^3.18.5`, `cordis-plugin-loader ^1.0.6`, `cordis-plugin-include ^1.0.10`). Requires the `settings` and `sessionPersistence` services; `workspaceRegistry` is the placement capability (matching by name, resolving a workspace from a cwd, and applying archive marks all need it, and without it both export and import are skipped and reported); `sessionProjectionCache` is optional (pre-warmed after an import, and the settings page also uses it to read titles with zero I/O). A `webServer` is optional too — without one the plugin runs headless and simply serves no web routes. The switch notice listens on the harness `agent/pre-step` event (`dsh-agent`/`dsh-llm` peers): a deployment without agent services simply never fires an injection.
 
 ## Repository format v2
 

@@ -157,10 +157,16 @@ logs/            cycle logs
 ## Requirements
 
 - Node.js `^22.19 || >=24`
-- DeepSeek Harness `0.2.1-rc.2` (all `@deepseek-ai/*` dependencies use published npm versions; no local harness links)
+- DeepSeek Harness `0.2.1-rc.3` (all `@deepseek-ai/*` dependencies use published npm versions; no local harness links)
 - The peer line the package declares: `@deepseek-ai/cordis ^4.0.5`, `@deepseek-ai/schemastery ^3.18.5`, `cordis-plugin-loader ^1.0.6`, `cordis-plugin-include ^1.0.10`
 - `git` on PATH and an SSH key for the sync remote (host key checking: `StrictHostKeyChecking=accept-new`)
 - pnpm, but only when building from source
+
+### 0.10.0 breaking change: tracking harness `0.2.1-rc.3`
+
+- **The dependency line and the `engines.dsh` floor move to `^0.2.1-rc.3` together.** All 26 `@deepseek-ai/dsh-*` peer / dev ranges, the `pnpm-workspace.yaml` release-age exemption list, and the declared harness floor move from the rc.2 line to the rc.3 line; `cordis ^4.0.5`, `schemastery ^3.18.5`, `cordis-plugin-loader ^1.0.6`, and `cordis-plugin-include ^1.0.10` are unchanged in rc.3 and stay as they are. A profile still on `0.2.1-rc.2` or older is refused at install or disabled at composition with one `disabling profile plugin` line.
+- **rc.3 carries no breaking change this plugin has to code around, so this release has no functional changes.** The packages the plugin consumes — `ui-settings`, `ui-slots`, `app-boot`, `dsh-session`, `dsh-settings`, `dsh-workspace` — only changed their version numbers or internals between rc.2 and rc.3; the real changes land where the plugin does not consume them, or are additive: `ui-sidebar` adds the `sidebar.panellist.actions` slot and the panel More menu, `ui-primitives` `Menu` gains the `current` / `minWidthFromAnchor` props, and `llm-deepseek` rewrites its model-list logic (the plugin only uses `dsh-llm`'s `createUserMessage` / `ContextFormed`, which are untouched). The four slots this plugin registers (`settings.section` / `sidebar.footer.action` / `sidebar.workspaces.session.menu.item` / `shell.overlay`) and every host service contract are unchanged, and `pnpm typecheck` plus all 359 tests pass on rc.3 as-is.
+- **The declared floor also accepts rc.4 and the final `0.2.1`.** Under node-semver's prerelease rules, `engines.dsh: ^0.2.1-rc.3` and every `^0.2.1-rc.3` peer satisfy both `0.2.1-rc.4` and `0.2.1` (a prerelease increment within the same patch is inside the caret, whose ceiling is `0.3.0`), so rc.4 does not require another release.
 
 ### 0.9.0 breaking change: tracking harness `0.2.1-rc.2`
 
